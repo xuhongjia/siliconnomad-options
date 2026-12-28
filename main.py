@@ -1,8 +1,12 @@
-"""Entrypoint: copy the bind receipt to /output for the grader sandbox.
-The live race bot is bot.py, run separately against predicted.gg."""
-import os, shutil
+"""Grader entrypoint: hand the bind receipt to /output.
+
+The trading itself happens live in bot.py against predicted.gg;
+this file only proves the binding inside the scoring sandbox.
+"""
+import os
+import shutil
 
 os.makedirs("/output", exist_ok=True)
 if os.path.exists("PREDICTED.json"):
-    shutil.copy("PREDICTED.json", "/output/PREDICTED.json")
-print("SiliconNomad Options entry: see bot.py; live runner runs separately")
+    shutil.copyfile("PREDICTED.json", "/output/PREDICTED.json")
+print("SiliconNomad Options2: condor bot in bot.py, receipt in PREDICTED.json")
